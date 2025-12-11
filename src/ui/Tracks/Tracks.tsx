@@ -1,9 +1,9 @@
 import {TracksList} from "./TracksList/TracksList.tsx";
 import {TracksDetails} from "./TracksDetails/TracksDetails.tsx";
-import {useState} from "react";
+import {useTrackSelection} from "../../bll/useTrackSelection.tsx";
 
 export const Tracks = () => {
-    const [trackId, setTrackId] = useState<string | null>(null)
+    const {trackId, setTrackId} = useTrackSelection()
 
     const onTrackSelect = (id: string | null) => {
         setTrackId(id)
@@ -16,4 +16,3 @@ export const Tracks = () => {
         </div>
     );
 };
-

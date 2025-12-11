@@ -1,4 +1,6 @@
 import type { Tracks } from "../../../dal/api"
+import s from "../Tracks.module.css"
+import clsx from "clsx";
 
 type Props = {
     track: Tracks
@@ -9,10 +11,13 @@ type Props = {
 export const Track = ({track, onSelect, isSelect}: Props) => {
     const handleClick = () => onSelect?.(track.id)
 
-    return (
-        <li key={track.id}
-            style={{border: isSelect ? "1px solid green" : "none"}}>
+    const className = clsx({
+        [s.track]: true,
+        [s.selected]: isSelect
+    })
 
+    return (
+        <li className={className} key={track.id}>
             <div onClick={handleClick}>
                 {track.attributes.images.main.map((u, index) => {
                     return u.type === "medium" ?

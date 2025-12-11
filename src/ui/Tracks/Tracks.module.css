@@ -1,0 +1,16 @@
+.tracksList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.track {
+    border: 1px solid #8e5757;
+    border-radius: 5px;
+    padding: 10px;
+    list-style: none;
+}
+
+.track.selected {
+    border: 1px solid green;
+}

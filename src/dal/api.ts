@@ -56,26 +56,51 @@ type getTracks = {
     data: Array<Tracks>
 }
 
-export const getTracks = () => {
-    const promise: Promise<getTracks> = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks", {
-        headers: {
-            "api-key": "f5b58425-f2c8-4124-8e5b-1e8118e31312"
-        }
-    }).then(res => res.json())
-
-    return promise
-}
-
 type getTrack = {
     data: Tracks
 }
 
-export const getTrack = (trackId: string) => {
-    const promise: Promise<getTrack>  = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks/" + trackId, {
+export const apiTracks = {
+    getTracks: () => {
+        const promise: Promise<getTracks> = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks", {
             headers: {
                 "api-key": "f5b58425-f2c8-4124-8e5b-1e8118e31312"
             }
         }).then(res => res.json())
 
-    return promise
+        return promise
+    },
+
+    getTrack: (trackId: string) => {
+        const promise: Promise<getTrack>  = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks/" + trackId, {
+            headers: {
+                "api-key": "f5b58425-f2c8-4124-8e5b-1e8118e31312"
+            }
+        }).then(res => res.json())
+
+        return promise
+    }
+
 }
+
+// export const getTracks = () => {
+//     const promise: Promise<getTracks> = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks", {
+//         headers: {
+//             "api-key": "f5b58425-f2c8-4124-8e5b-1e8118e31312"
+//         }
+//     }).then(res => res.json())
+//
+//     return promise
+// }
+//
+//
+//
+// export const getTrack = (trackId: string) => {
+//     const promise: Promise<getTrack>  = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks/" + trackId, {
+//             headers: {
+//                 "api-key": "f5b58425-f2c8-4124-8e5b-1e8118e31312"
+//             }
+//         }).then(res => res.json())
+//
+//     return promise
+// }
